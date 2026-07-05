@@ -25,7 +25,14 @@ import { REVIEWS } from "@/lib/data/reviews";
 import type { Category } from "@/lib/types";
 
 const CATEGORY_ORDER: Category[] = ["beach", "mountain", "city", "culture"];
-const CATEGORY_SEED: Record<Category, number> = {
+// Real category imagery via LoremFlickr, keyword-matched per category.
+const CATEGORY_IMG: Record<Category, string> = {
+  beach: "beach,tropical,sea",
+  mountain: "mountain,nature,landscape",
+  city: "city,skyline,street",
+  culture: "temple,heritage,culture",
+};
+const CATEGORY_LOCK: Record<Category, number> = {
   beach: 320,
   mountain: 210,
   city: 430,
@@ -52,7 +59,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="https://picsum.photos/seed/wl-hero-vista/1920/1200"
+            src="https://loremflickr.com/1920/1200/thailand,beach,mountain?lock=7"
             alt="วิวทะเลและภูเขาปลายทางท่องเที่ยว"
             fill
             priority
@@ -141,7 +148,7 @@ export default function HomePage() {
                 >
                   <div className="relative aspect-[5/4]">
                     <Image
-                      src={`https://picsum.photos/seed/wl${CATEGORY_SEED[cat]}/600/500`}
+                      src={`https://loremflickr.com/600/500/${CATEGORY_IMG[cat]}?lock=${CATEGORY_LOCK[cat]}`}
                       alt={meta.label}
                       fill
                       sizes="(max-width: 640px) 100vw, 25vw"
@@ -307,7 +314,7 @@ export default function HomePage() {
         <Container>
           <div className="relative overflow-hidden rounded-3xl">
             <Image
-              src="https://picsum.photos/seed/wl-cta-journey/1600/700"
+              src="https://loremflickr.com/1600/700/thailand,travel,landmark?lock=42"
               alt=""
               fill
               sizes="100vw"

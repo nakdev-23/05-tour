@@ -9,9 +9,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const tour = getTourById(id);
-  if (!tour) return { title: "ไม่พบแพ็กเกจ — Wanderlist" };
+  if (!tour) return { title: "ไม่พบแพ็กเกจ — Nakdev Tour" };
   return {
-    title: `${tour.title} — Wanderlist`,
+    title: `${tour.title} — Nakdev Tour`,
     description: tour.summary,
   };
 }

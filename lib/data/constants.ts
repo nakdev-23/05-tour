@@ -69,5 +69,15 @@ export const SORT_OPTIONS = [
 
 export type SortId = (typeof SORT_OPTIONS)[number]["id"];
 
-export const img = (seed: number | string, w: number, h: number) =>
-  `https://picsum.photos/seed/wl${seed}/${w}/${h}`;
+/** Generic real-travel imagery via LoremFlickr with a stable lock from the seed. */
+export const img = (seed: number | string, w: number, h: number) => {
+  const n = typeof seed === "number" ? seed : Math.abs(hashSeed(seed));
+  const lock = (n % 900) + 1;
+  return `https://loremflickr.com/${w}/${h}/thailand,travel,landmark?lock=${lock}`;
+};
+
+function hashSeed(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return h;
+}

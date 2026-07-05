@@ -1,10 +1,44 @@
 import type { Tour, AddOn, ItineraryDay } from "@/lib/types";
 
-const g = (seed: number, w: number, h: number) =>
-  `https://picsum.photos/seed/wl${seed}/${w}/${h}`;
+// Real tourist-attraction photos via LoremFlickr (no API key).
+// Keywords are matched to each tour's destination for on-topic imagery.
+const DEST_KEYWORDS: Record<string, string> = {
+  "เชียงใหม่": "chiangmai,thailand,mountain",
+  "กระบี่": "krabi,thailand,beach",
+  "โตเกียว–ฟูจิ": "tokyo,japan,fuji",
+  "ภูเก็ต–พีพี": "phuket,thailand,beach",
+  "พระนครศรีอยุธยา": "ayutthaya,thailand,temple",
+  "เชียงราย": "chiangrai,thailand,temple",
+  "ดานัง–ฮอยอัน": "hoian,vietnam,lantern",
+  "เขาใหญ่ (นครราชสีมา)": "khaoyai,thailand,nature",
+  "สุโขทัย": "sukhothai,thailand,temple",
+  "กรุงเทพมหานคร": "bangkok,thailand,temple",
+  "โซล–นามิ": "seoul,korea,namiisland",
+  "กาญจนบุรี": "kanchanaburi,thailand,river",
+  "ปาย–แม่ฮ่องสอน": "pai,thailand,mountain",
+  "เกาะสมุย–เกาะเต่า": "kohsamui,thailand,beach",
+  "สิงคโปร์": "singapore,marinabay,city",
+  "เขาหลัก–สิมิลัน": "similan,thailand,island",
+  "น่าน": "nan,thailand,temple",
+};
 
-const hero = (seed: number) => g(seed, 1600, 1000);
-const shot = (seed: number) => g(seed, 900, 700);
+const CATEGORY_KEYWORDS: Record<string, string> = {
+  mountain: "mountain,nature,landscape",
+  beach: "beach,tropical,sea",
+  city: "city,skyline,street",
+  culture: "temple,heritage,culture",
+};
+
+const keywordFor = (destination: string, category: string) =>
+  DEST_KEYWORDS[destination] ??
+  CATEGORY_KEYWORDS[category] ??
+  "thailand,travel,landmark";
+
+const flickr = (kw: string, w: number, h: number, lock: number) =>
+  `https://loremflickr.com/${w}/${h}/${kw}?lock=${lock}`;
+
+// Keep gallery locks stable and within 1..999 so photos never change.
+const galleryLock = (seed: number, k: number) => ((seed + k * 100) % 900) + 1;
 
 // Reusable add-on presets (prices per traveler, THB)
 const insurance: AddOn = {
@@ -56,18 +90,15 @@ type Draft = Omit<
 
 function build(d: Draft): Tour {
   const nights = d.durationNights ?? Math.max(0, d.durationDays - 1);
+  const kw = keywordFor(d.destination, d.category);
   return {
     ...d,
     slug: d.id,
     durationNights: nights,
-    heroImage: hero(d.imageSeed),
-    gallery: [
-      shot(d.imageSeed),
-      shot(d.imageSeed + 100),
-      shot(d.imageSeed + 200),
-      shot(d.imageSeed + 300),
-      shot(d.imageSeed + 400),
-    ],
+    heroImage: flickr(kw, 1600, 1000, d.imageSeed),
+    gallery: [0, 1, 2, 3, 4].map((k) =>
+      flickr(kw, 900, 700, galleryLock(d.imageSeed, k)),
+    ),
     active: true,
   };
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/admin-shell";
 
 export const metadata: Metadata = {
-  title: "แผงผู้ดูแล — Wanderlist",
+  title: "แผงผู้ดูแล — Nakdev Tour",
 };
 
 export default function AdminLayout({

@@ -93,7 +93,7 @@ export function Voucher({ id }: { id: string }) {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 font-display text-lg font-semibold">
                   <Compass className="size-5" />
-                  Wanderlist
+                  Nakdev Tour
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
                   <Ticket className="size-3.5" />
@@ -224,9 +224,9 @@ export function Voucher({ id }: { id: string }) {
               </div>
             </div>
             <p className="text-center text-[11px] leading-relaxed text-faint sm:text-right">
-              Wanderlist Travel Co., Ltd.
+              Nakdev Tour Co., Ltd.
               <br />
-              hello@wanderlist.co · 02-123-4567
+              hello@nakdevtour.co · 02-123-4567
             </p>
           </div>
         </div>

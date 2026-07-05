@@ -62,7 +62,7 @@ export function SiteFooter() {
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="size-4 shrink-0 text-primary" />
-              <span>hello@wanderlist.co</span>
+              <span>hello@nakdevtour.co</span>
             </li>
             <li className="flex items-start gap-2.5">
               <MapPin className="size-4 shrink-0 text-primary" />
@@ -74,7 +74,7 @@ export function SiteFooter() {
 
       <div className="border-t border-border">
         <Container className="flex flex-col items-center justify-between gap-2 py-5 text-xs text-faint sm:flex-row">
-          <p>© 2569 Wanderlist Travel — ผลงานตัวอย่างเพื่อการสาธิต</p>
+          <p>© 2569 Nakdev Tour — ผลงานตัวอย่างเพื่อการสาธิต</p>
           <p>ราคาและข้อมูลทั้งหมดเป็นข้อมูลจำลอง</p>
         </Container>
       </div>

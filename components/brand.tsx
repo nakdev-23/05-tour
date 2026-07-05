@@ -15,7 +15,7 @@ export function Brand({
     <Link
       href={href}
       className={cn("group inline-flex items-center gap-2.5", className)}
-      aria-label="Wanderlist หน้าแรก"
+      aria-label="Nakdev Tour หน้าแรก"
     >
       <span
         className={cn(
@@ -32,7 +32,7 @@ export function Brand({
             onDark ? "text-white" : "text-ink",
           )}
         >
-          Wanderlist
+          Nakdev Tour
         </span>
         <span
           className={cn(

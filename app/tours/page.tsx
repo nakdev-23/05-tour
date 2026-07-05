@@ -5,7 +5,7 @@ import { TourGridSkeleton } from "@/components/tour-card-skeleton";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
-  title: "ทัวร์ทั้งหมด — Wanderlist",
+  title: "ทัวร์ทั้งหมด — Nakdev Tour",
   description: "เลือกจากแพ็กเกจทัวร์คุณภาพทั่วไทยและต่างประเทศ พร้อมตัวกรองและการจัดเรียง",
 };
 

@@ -50,7 +50,7 @@ export interface Tour {
   featured: boolean;
   heroImage: string;
   gallery: string[];
-  imageSeed: number; // picsum seed base
+  imageSeed: number; // LoremFlickr lock/seed base
   highlights: string[];
   itinerary: ItineraryDay[];
   inclusions: string[];

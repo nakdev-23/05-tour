@@ -62,7 +62,7 @@ function fromTour(t: Tour): FormValues {
 }
 
 const g = (seed: number, w: number, h: number) =>
-  `https://picsum.photos/seed/wl${seed}/${w}/${h}`;
+  `https://loremflickr.com/${w}/${h}/thailand,travel,landmark?lock=${(seed % 900) + 1}`;
 
 function genItinerary(days: number, destination: string): ItineraryDay[] {
   return Array.from({ length: days }, (_, i) => ({
@@ -334,7 +334,7 @@ export function TourForm({
             inputMode="numeric"
             value={values.imageSeed}
             onChange={(e) => set({ imageSeed: e.target.value })}
-            hint="ตัวเลขกำหนดรูปตัวอย่าง (picsum)"
+            hint="ตัวเลขกำหนดรูปตัวอย่าง"
           />
           <div className="flex items-end gap-5 pb-1">
             <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-soft">

@@ -37,7 +37,7 @@ const notoSansThai = Noto_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  title: "Wanderlist — จองทัวร์และแพ็กเกจท่องเที่ยว",
+  title: "Nakdev Tour — จองทัวร์และแพ็กเกจท่องเที่ยว",
   description:
     "ค้นหาและจองแพ็กเกจทัวร์คุณภาพทั่วไทยและต่างประเทศ พร้อมกำหนดการเดินทางแบบวันต่อวัน รีวิวจริง และการจองที่ราบรื่น",
 };

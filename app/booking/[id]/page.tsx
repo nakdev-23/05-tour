@@ -4,7 +4,7 @@ import { BookingFlow } from "@/components/booking-flow";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
-  title: "จองทริป — Wanderlist",
+  title: "จองทริป — Nakdev Tour",
 };
 
 export default async function BookingPage({
