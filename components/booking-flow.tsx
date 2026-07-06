@@ -65,7 +65,8 @@ export function BookingFlow({ id }: { id: string }) {
   const searchParams = useSearchParams();
   const tours = useTours((s) => s.tours);
   const addBooking = useBookings((s) => s.addBooking);
-  const session = useSession((s) => ({ name: s.name, email: s.email }));
+  const sessionName = useSession((s) => s.name);
+  const sessionEmail = useSession((s) => s.email);
   const toast = useUI((s) => s.toast);
   const hydrated = useHydrated();
 
@@ -108,9 +109,9 @@ export function BookingFlow({ id }: { id: string }) {
       const ids = qAddons.split(",").filter((a) => tour.addOns.some((x) => x.id === a));
       setAddOnIds(ids);
     }
-    setContactName(session.name);
-    setContactEmail(session.email);
-  }, [tour, searchParams, session.name, session.email]);
+    setContactName(sessionName);
+    setContactEmail(sessionEmail);
+  }, [tour, searchParams, sessionName, sessionEmail]);
 
   const travelers = adults + children;
 
@@ -725,7 +726,7 @@ export function BookingFlow({ id }: { id: string }) {
             </div>
             <p className="flex items-center gap-2 px-1 text-xs text-muted">
               <UserRound className="size-3.5" />
-              จองในนาม {session.name}
+              จองในนาม {sessionName}
             </p>
           </div>
         </aside>
