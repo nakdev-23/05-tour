@@ -25,18 +25,16 @@ import { REVIEWS } from "@/lib/data/reviews";
 import type { Category } from "@/lib/types";
 
 const CATEGORY_ORDER: Category[] = ["beach", "mountain", "city", "culture"];
-// Real category imagery via LoremFlickr, keyword-matched per category.
+const unsplash = (id: string, width = 1600) =>
+  `https://unsplash.com/photos/${id}/download?force=true&w=${width}`;
+
+const HERO_IMAGE = unsplash("TejFa7VW5e4", 1920);
+const CTA_IMAGE = unsplash("wd3tQvk0WXA", 1600);
 const CATEGORY_IMG: Record<Category, string> = {
-  beach: "beach,tropical,sea",
-  mountain: "mountain,nature,landscape",
-  city: "city,skyline,street",
-  culture: "temple,heritage,culture",
-};
-const CATEGORY_LOCK: Record<Category, number> = {
-  beach: 320,
-  mountain: 210,
-  city: 430,
-  culture: 650,
+  beach: unsplash("IEqpAk3wl5Y", 900),
+  mountain: unsplash("v0Qujn-zHJk", 900),
+  city: unsplash("ahSFjjLru4Y", 900),
+  culture: unsplash("LSufz47ENY4", 900),
 };
 
 const fadeUp = {
@@ -59,7 +57,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="https://loremflickr.com/1920/1200/thailand,beach,mountain?lock=7"
+            src={HERO_IMAGE}
             alt="วิวทะเลและภูเขาปลายทางท่องเที่ยว"
             fill
             priority
@@ -148,7 +146,7 @@ export default function HomePage() {
                 >
                   <div className="relative aspect-[5/4]">
                     <Image
-                      src={`https://loremflickr.com/600/500/${CATEGORY_IMG[cat]}?lock=${CATEGORY_LOCK[cat]}`}
+                      src={CATEGORY_IMG[cat]}
                       alt={meta.label}
                       fill
                       sizes="(max-width: 640px) 100vw, 25vw"
@@ -314,7 +312,7 @@ export default function HomePage() {
         <Container>
           <div className="relative overflow-hidden rounded-3xl">
             <Image
-              src="https://loremflickr.com/1600/700/thailand,travel,landmark?lock=42"
+              src={CTA_IMAGE}
               alt=""
               fill
               sizes="100vw"

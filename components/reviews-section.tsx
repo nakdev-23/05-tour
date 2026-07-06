@@ -17,7 +17,7 @@ import type { Review } from "@/lib/types";
 export function ReviewsSection({ tourId }: { tourId: string }) {
   const allReviews = useReviews((s) => s.reviews);
   const addReview = useReviews((s) => s.addReview);
-  const session = useSession((s) => ({ name: s.name }));
+  const sessionName = useSession((s) => s.name);
   const toast = useUI((s) => s.toast);
   const hydrated = useHydrated();
 
@@ -52,7 +52,7 @@ export function ReviewsSection({ tourId }: { tourId: string }) {
     const review: Review = {
       id: uid("rv"),
       tourId,
-      author: session.name,
+      author: sessionName,
       avatarSeed: uid("av"),
       rating,
       date: toISODate(new Date()),

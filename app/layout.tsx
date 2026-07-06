@@ -48,6 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="th"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${playfair.variable} ${inter.variable} ${notoSerifThai.variable} ${notoSansThai.variable} h-full`}
     >

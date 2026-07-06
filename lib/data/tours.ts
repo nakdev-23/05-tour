@@ -1,44 +1,130 @@
 import type { Tour, AddOn, ItineraryDay } from "@/lib/types";
 
-// Real tourist-attraction photos via LoremFlickr (no API key).
-// Keywords are matched to each tour's destination for on-topic imagery.
-const DEST_KEYWORDS: Record<string, string> = {
-  "เชียงใหม่": "chiangmai,thailand,mountain",
-  "กระบี่": "krabi,thailand,beach",
-  "โตเกียว–ฟูจิ": "tokyo,japan,fuji",
-  "ภูเก็ต–พีพี": "phuket,thailand,beach",
-  "พระนครศรีอยุธยา": "ayutthaya,thailand,temple",
-  "เชียงราย": "chiangrai,thailand,temple",
-  "ดานัง–ฮอยอัน": "hoian,vietnam,lantern",
-  "เขาใหญ่ (นครราชสีมา)": "khaoyai,thailand,nature",
-  "สุโขทัย": "sukhothai,thailand,temple",
-  "กรุงเทพมหานคร": "bangkok,thailand,temple",
-  "โซล–นามิ": "seoul,korea,namiisland",
-  "กาญจนบุรี": "kanchanaburi,thailand,river",
-  "ปาย–แม่ฮ่องสอน": "pai,thailand,mountain",
-  "เกาะสมุย–เกาะเต่า": "kohsamui,thailand,beach",
-  "สิงคโปร์": "singapore,marinabay,city",
-  "เขาหลัก–สิมิลัน": "similan,thailand,island",
-  "น่าน": "nan,thailand,temple",
+// Free-to-use Unsplash photos matched to each destination/topic.
+const unsplash = (id: string, width = 1600) =>
+  `https://unsplash.com/photos/${id}/download?force=true&w=${width}`;
+
+const TOUR_PHOTOS: Record<string, string[]> = {
+  "chiangmai-doi-inthanon": [
+    "v0Qujn-zHJk",
+    "mXBZo6PvjMk",
+    "ZmvuHreuHdo",
+    "IlMHkXeKTQ8",
+    "hUnZgYC9UCs",
+  ],
+  "krabi-4islands": [
+    "TejFa7VW5e4",
+    "riBVh7ZvpwI",
+    "j4ws13455dQ",
+    "ymSmYn7xTxc",
+    "B2XkWuSoIBA",
+  ],
+  "japan-tokyo-fuji": [
+    "N4DbvTUDikw",
+    "n--CMLApjfI",
+    "7eILohpGKvU",
+    "4Ci7kE5oAcY",
+    "V-GCuSj-qbk",
+  ],
+  "phuket-phiphi-luxe": [
+    "9nXxxkd0YSY",
+    "NvOsXFPBhBg",
+    "J7cEYPMEDT4",
+    "ElT8iwBXbEk",
+    "aozMKXEEN4Q",
+  ],
+  "ayutthaya-heritage": [
+    "c9lwwUqes90",
+    "QZcXaxRijHE",
+    "wd3tQvk0WXA",
+    "LSufz47ENY4",
+    "PAT0kTMEqKo",
+  ],
+  "chiangrai-mist": [
+    "LSufz47ENY4",
+    "cC5-kJpSuyE",
+    "iVgb61EeoII",
+    "WMy1pKpB4as",
+    "oJsankqwN2w",
+  ],
+  "vietnam-danang-hoian": [
+    "I8jg_TI6-hc",
+    "qDZ-Xd8dX6w",
+    "mYNGbkIBIGM",
+    "QYgogKglgpo",
+    "UIaRUc5YrtE",
+  ],
+  "khaoyai-vineyard": [
+    "v0Qujn-zHJk",
+    "Y2y44odSg54",
+    "K32tIswSJTc",
+    "mXBZo6PvjMk",
+    "n_A0WRMBALs",
+  ],
+  "sukhothai-dawn": [
+    "4zo9MSAU6lE",
+    "c9lwwUqes90",
+    "QZcXaxRijHE",
+    "PAT0kTMEqKo",
+    "28joUilHigc",
+  ],
+  "bangkok-city-lux": [
+    "wd3tQvk0WXA",
+    "08zUSWV-MCo",
+    "7KSiPWt82us",
+    "MKVGJ4d3E6c",
+    "amGksIRKrxw",
+  ],
+  "korea-seoul-nami": [
+    "L-xYiW3FtkY",
+    "_J8T6JAAYZE",
+    "SBmHZzPWYxo",
+    "lihLGPzt5DI",
+    "N4DbvTUDikw",
+  ],
+  "kanchanaburi-river": [
+    "dmHjbirKHSE",
+    "PpZSZUCS1Yk",
+    "kionopXx8pk",
+    "frYgY2RCrik",
+    "mXBZo6PvjMk",
+  ],
+  "pai-maehongson": [
+    "n_A0WRMBALs",
+    "v8vcrBzxRdk",
+    "mXBZo6PvjMk",
+    "v0Qujn-zHJk",
+    "Ehj4-h6THc0",
+  ],
+  "samui-koh-tao": [
+    "IEqpAk3wl5Y",
+    "Y5lNI9n7MJk",
+    "-p02zuf3cLY",
+    "riBVh7ZvpwI",
+    "ymSmYn7xTxc",
+  ],
+  "singapore-family": [
+    "ahSFjjLru4Y",
+    "SBmHZzPWYxo",
+    "9WwWGeHEbmQ",
+    "iOWqG5YnJxg",
+    "McM5BW4jQHc",
+  ],
+  "khaolak-similan": [
+    "TejFa7VW5e4",
+    "NvOsXFPBhBg",
+    "ymSmYn7xTxc",
+    "B2XkWuSoIBA",
+    "Y5lNI9n7MJk",
+  ],
+  "nan-oldtown": [
+    "WMy1pKpB4as",
+    "zk0_grnX7Ao",
+    "mXBZo6PvjMk",
+    "n_A0WRMBALs",
+    "ZmvuHreuHdo",
+  ],
 };
-
-const CATEGORY_KEYWORDS: Record<string, string> = {
-  mountain: "mountain,nature,landscape",
-  beach: "beach,tropical,sea",
-  city: "city,skyline,street",
-  culture: "temple,heritage,culture",
-};
-
-const keywordFor = (destination: string, category: string) =>
-  DEST_KEYWORDS[destination] ??
-  CATEGORY_KEYWORDS[category] ??
-  "thailand,travel,landmark";
-
-const flickr = (kw: string, w: number, h: number, lock: number) =>
-  `https://loremflickr.com/${w}/${h}/${kw}?lock=${lock}`;
-
-// Keep gallery locks stable and within 1..999 so photos never change.
-const galleryLock = (seed: number, k: number) => ((seed + k * 100) % 900) + 1;
 
 // Reusable add-on presets (prices per traveler, THB)
 const insurance: AddOn = {
@@ -90,15 +176,13 @@ type Draft = Omit<
 
 function build(d: Draft): Tour {
   const nights = d.durationNights ?? Math.max(0, d.durationDays - 1);
-  const kw = keywordFor(d.destination, d.category);
+  const photos = TOUR_PHOTOS[d.id];
   return {
     ...d,
     slug: d.id,
     durationNights: nights,
-    heroImage: flickr(kw, 1600, 1000, d.imageSeed),
-    gallery: [0, 1, 2, 3, 4].map((k) =>
-      flickr(kw, 900, 700, galleryLock(d.imageSeed, k)),
-    ),
+    heroImage: unsplash(photos[0], 1600),
+    gallery: photos.map((photo) => unsplash(photo, 1200)),
     active: true,
   };
 }
